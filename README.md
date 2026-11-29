@@ -27,6 +27,7 @@ shopping-cart-crdt/
 ├── cart_crdt.h/.c      # 购物车 OR-Set CRDT 结构与合并逻辑
 ├── version_vector.h/.c # 版本向量实现
 ├── Makefile            # 编译脚本
+├── Dockerfile          # 容器化运行环境（gcc 编译 + 运行演示）
 └── README.md
 ```
 
@@ -41,6 +42,14 @@ make
 gcc main.c version_vector.c cart_crdt.c -o cart
 ./cart
 ```
+
+## 使用 Docker 运行（无需本地安装 gcc）
+```bash
+docker build -t shopping-cart-crdt .
+docker run --rm shopping-cart-crdt
+```
+
+Dockerfile 基于 `gcc:13` 镜像，构建时自动执行 `make` 编译，容器启动后直接运行 `./cart` 复现分区合并场景。
 
 ## 预期输出示例
 程序先打印分区期间两端各自的购物车，再打印双向合并后的结果，
